@@ -1,2 +1,16 @@
 # MATPMDA-Statistics-Portfolio
 Statistics Portfolio Assignment  Dataset: Daily step count and mood score collected over 30 days. Analysis performed in R using correlation analysis and linear regression.
+Dataset: Daily step count and mood score collected over 30 days.
+
+Files:
+- StepsData.tsv
+- StepSource.jpg
+- Portfolio.Rmd
+- Portfolio.pdf
+
+Analysis:
+- Summary statistics
+- Histogram
+- Scatterplot
+- Correlation analysis
+- Linear regression
