@@ -1,0 +1,151 @@
+---
+title: "Daily Step Count and Mood Score Analysis"
+author: "Shahbaz Ahmad"
+date: "2026-11-17"
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+---
+
+# Introduction
+
+This project looks at the relationship between daily step count and mood over a period of 30 days. I collected my daily step count using the StepsApp on my iPhone during September 2026. I also recorded my mood each day on a scale from 1 to 10 based on how I was feeling overall.
+
+The main aim of this project is to investigate whether there is a relationship between the number of steps I take each day and my mood score. By using statistical techniques and visualisations, I hope to determine whether higher levels of physical activity are associated with improved wellbeing.
+
+## First Six Rows of the Dataset
+
+```{r}
+data <- read.table(
+  "StepsData.tsv",
+  header = TRUE,
+  sep = "\t"
+)
+
+head(data,6)
+```
+
+# Methods and Results
+
+## Summary Statistics
+
+```{r}
+summary(data)
+```
+
+Summary statistics provide an overview of the dataset. They help us understand the daily step counts and mood scores by showing important values such as the minimum, maximum, median and mean.
+
+## Histogram of Daily Step Count
+
+```{r}
+hist(
+  data$Steps,
+  main = "Distribution of Daily Step Count",
+  xlab = "Number of Steps",
+  col = "lightblue"
+)
+```
+
+The histogram shows how my daily step counts are distributed across the 30-day period. It helps identify common step count ranges and highlights whether the data are spread evenly or concentrated around particular values.
+
+## Scatterplot
+
+```{r}
+plot(
+  data$Steps,
+  data$MoodScore,
+  main = "Relationship Between Steps and Mood Score",
+  xlab = "Daily Steps",
+  ylab = "Mood Score",
+  pch = 19,
+  col = "blue"
+)
+```
+
+The scatterplot helps us see whether there is a relationship between the number of steps I take and my mood. It shows how mood scores vary with different levels of physical activity and helps identify whether a positive, negative or no clear relationship exists between the two variables.
+
+# Correlation Analysis
+
+## Hypotheses
+
+**Null Hypothesis (H0):**
+
+There is no relationship between daily step count and mood score.
+
+**Alternative Hypothesis (H1):**
+
+There is a relationship between daily step count and mood score.
+
+A two-sided test is used because the relationship could be either positive or negative. This means we are not assuming in advance that taking more steps will necessarily improve mood.
+
+```{r}
+cor.test(
+  data$Steps,
+  data$MoodScore
+)
+```
+
+The Pearson correlation test showed a very strong positive relationship between daily step count and mood score (r = 0.985). The p-value was less than 0.05, indicating that the relationship was statistically significant.
+
+Since the p-value is much smaller than the significance level of 0.05, the null hypothesis can be rejected. This provides strong evidence that daily step count and mood score are related.
+
+In practical terms, the results suggest that days with higher step counts were generally associated with higher mood scores. This indicates that greater levels of physical activity may be linked with improved wellbeing.
+
+The correlation test helps measure how strongly daily step count and mood score are related. It also shows whether the relationship is statistically significant.
+
+# Linear Regression
+
+```{r}
+model <- lm(
+  MoodScore ~ Steps,
+  data = data
+)
+
+summary(model)
+```
+The linear regression results showed a strong and statistically significant relationship between daily step count and mood score. The step count coefficient was positive (0.001753), which suggests that mood scores tended to increase as the number of daily steps increased.
+
+The R-squared value was 0.9703, meaning that around 97.03% of the changes in mood scores can be explained by daily step counts in this dataset.
+
+The p-value was below 0.05, showing that the relationship was statistically significant. This suggests that daily step count is a significant predictor of mood score in this analysis.
+
+Overall, the results show a strong positive relationship between physical activity and mood. The regression findings also support the results of the correlation analysis, suggesting that days with higher step counts were generally associated with better mood scores.
+
+Linear regression is used to examine whether daily step count can help explain changes in mood scores. It allows us to investigate how mood may change as the number of steps increases or decreases.
+
+## Regression Plot
+
+```{r}
+plot(
+  data$Steps,
+  data$MoodScore,
+  main = "Regression of Mood Score on Daily Steps",
+  xlab = "Daily Steps",
+  ylab = "Mood Score",
+  pch = 19
+)
+
+abline(
+  model,
+  col = "red",
+  lwd = 2
+)
+``` 
+
+The regression graph shows the relationship between daily steps and mood scores. The red line represents the regression line and helps us understand the overall trend in the data.
+
+
+# Conclusions
+
+This project explored the relationship between my daily step count and mood scores over a period of 30 days. I collected the data using my StepsApp and analysed it using summary statistics, graphs, correlation analysis and linear regression.
+
+The histogram showed that my daily step count changed throughout the month, with the lowest number being 731 steps and the highest being 5,992 steps per day. The scatterplot also showed a clear positive relationship between daily steps and mood scores.
+
+The Pearson correlation test showed a very strong positive relationship between the two variables (r = 0.985, p < 0.05). Based on these results, the null hypothesis was rejected, as there was enough statistical evidence to suggest that daily step count and mood score are related.
+
+The linear regression analysis supported these findings, with an R-squared value of 0.9703. This means that approximately 97.03% of the variation in mood scores could be explained by changes in daily step counts within this dataset.
+
+One of the most interesting findings was how strongly daily physical activity was linked to mood. I noticed that days with higher step counts were generally associated with better mood scores. Overall, this project helped me understand how statistical methods can be used to analyse everyday activities and explore the possible relationship between physical activity and personal wellbeing. This project demonstrated how statistical methods can be applied to real-world personal data and helped me understand the relationship between physical activity and wellbeing.
+
+One limitation to keep in mind is that correlation isn't the same as causation. Even though higher step counts and better mood scores tracked closely together in my data, plenty of everyday things—like how well I slept, how heavy my workload was, the weather, or whatever else was going on in my life—could be shaping my mood too. Because of this, the results should be interpreted as evidence of an association rather than proof that increased physical activity directly causes an improvement in mood.
